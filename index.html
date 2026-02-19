@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ezen Hair & Nail Salon @ Fajar | Hair & Nails</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; line-height: 1.6; color: #333; background: #fff; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+        header { padding: 24px 0; border-bottom: 1px solid #f0f0f0; }
+        .logo { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 600; color: #1a1a1a; }
+        .rating { color: #f4c430; font-size: 18px; margin-top: 4px; }
+        .badge { display: inline-block; background: #e3f2fd; color: #1565c0; padding: 6px 16px; border-radius: 20px; font-size: 14px; font-weight: 500; margin: 12px 8px 0 0; }
+        .badge-alt { background: #f3e5f5; color: #7b1fa2; }
+        .badge-promo { background: #fff3e0; color: #e65100; }
+        .badge-promo::before { content: "🔥 "; }
+        .badge-payment { background: #e8f5e9; color: #2e7d32; }
+        .promos { padding: 80px 0; background: #fff3e0; }
+        .promo-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 900px; margin: 0 auto; }
+        .promo-card { background: #fff; padding: 30px; border-radius: 12px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .promo-card h3 { font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 12px; color: #e65100; }
+        .price { font-size: 36px; font-weight: 600; color: #1a1a1a; margin: 16px 0; }
+        .price .was { font-size: 18px; color: #999; text-decoration: line-through; margin-left: 8px; }
+        .promo-card p { color: #666; font-size: 14px; margin-top: 12px; }
+        .hero { padding: 80px 0 60px; text-align: center; background: linear-gradient(to bottom, #fff 0%, #faf8f6 100%); }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 48px; font-weight: 400; color: #1a1a1a; margin-bottom: 16px; }
+        .hero p { font-size: 20px; color: #666; max-width: 600px; margin: 24px auto 40px; font-weight: 300; }
+        .btn { display: inline-block; padding: 16px 40px; background: #1a1a1a; color: #fff; text-decoration: none; border-radius: 4px; font-weight: 500; font-size: 16px; transition: all 0.3s ease; }
+        .btn:hover { background: #333; transform: translateY(-2px); }
+        .btn-outline { background: transparent; border: 2px solid #1a1a1a; color: #1a1a1a; margin-left: 16px; }
+        .btn-outline:hover { background: #1a1a1a; color: #fff; }
+        .hero-image { margin-top: 60px; }
+        .hero-image img { width: 100%; max-width: 900px; height: 400px; object-fit: cover; border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,0.1); }
+        .services { padding: 80px 0; background: #fff; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: 36px; text-align: center; margin-bottom: 60px; color: #1a1a1a; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; }
+        .service-card { padding: 40px; background: #faf8f6; border-radius: 8px; text-align: center; transition: transform 0.3s ease; }
+        .service-card:hover { transform: translateY(-5px); }
+        .service-icon { font-size: 48px; margin-bottom: 20px; }
+        .service-card h3 { font-family: 'Playfair Display', serif; font-size: 24px; margin-bottom: 12px; color: #1a1a1a; }
+        .service-card p { color: #666; font-size: 15px; }
+        .about { padding: 80px 0; background: #1a1a1a; color: #fff; text-align: center; }
+        .about h2 { font-family: 'Playfair Display', serif; font-size: 36px; margin-bottom: 24px; }
+        .about p { max-width: 700px; margin: 0 auto; font-size: 18px; color: #999; font-weight: 300; }
+        .contact { padding: 80px 0; background: #faf8f6; text-align: center; }
+        .contact-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; max-width: 800px; margin: 40px auto 0; }
+        .contact-item h4 { font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 12px; color: #1a1a1a; }
+        .contact-item p { color: #666; }
+        .contact-item a { color: #1a1a1a; text-decoration: none; border-bottom: 1px solid #1a1a1a; }
+        .cta { padding: 100px 0; text-align: center; background: #fff; }
+        .cta h2 { font-family: 'Playfair Display', serif; font-size: 42px; margin-bottom: 20px; color: #1a1a1a; }
+        .cta p { color: #666; font-size: 18px; margin-bottom: 40px; }
+        footer { padding: 40px 0; background: #1a1a1a; color: #666; text-align: center; font-size: 14px; }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 36px; }
+            .btn { display: block; margin: 12px auto; }
+            .btn-outline { margin-left: auto; }
+            .services-grid { grid-template-columns: 1fr; }
+            .badge { display: block; margin: 8px auto; max-width: 200px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">Ezen Hair & Nail Salon @ Fajar</div>
+            <div class="rating">★★★★★ 4.4 (76 reviews)</div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Your One-Stop Hair & Nail Salon</h1>
+            <div class="badge">Wheelchair Accessible</div>
+            <div class="badge badge-alt">On-Site Services</div>
+            <p>Professional hairdressing, hair colouring, manicures, pedicures & nail services in Fajar. Walk in or call today.</p>
+            <a href="tel:+6567603008" class="btn">Call 6760 3008</a>
+            <a href="tel:+6567603008" class="btn btn-outline">Book Now</a>
+            <div class="hero-image">
+                <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=900&h=400&fit=crop" alt="Salon interior">
+            </div>
+        </div>
+    </section>
+
+    <section class="services">
+        <div class="container">
+            <h2 class="section-title">Our Services</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; max-width: 700px; margin: 0 auto 50px;">
+                <div style="text-align: center;">
+                    <h3 style="font-family: 'Playfair Display', serif; font-size: 24px; margin-bottom: 20px;">Hair Colouring</h3>
+                    <div style="display: inline-block; text-align: left; background: #fff; padding: 20px 40px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                        <p style="margin: 8px 0;"><strong>Short:</strong> $68</p>
+                        <p style="margin: 8px 0;"><strong>Medium:</strong> $88</p>
+                        <p style="margin: 8px 0;"><strong>Long:</strong> $108</p>
+                    </div>
+                </div>
+                <div style="text-align: center;">
+                    <h3 style="font-family: 'Playfair Display', serif; font-size: 24px; margin-bottom: 20px;">Hair Rebonding</h3>
+                    <div style="display: inline-block; text-align: left; background: #fff; padding: 20px 40px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 15px;">
+                        <p style="margin: 8px 0;"><strong>Short:</strong> $128</p>
+                        <p style="margin: 8px 0;"><strong>Medium:</strong> $168</p>
+                        <p style="margin: 8px 0;"><strong>Long:</strong> $198</p>
+                    </div>
+                    <div style="display: inline-block; text-align: left; background: #fff3e0; padding: 15px 30px; border-radius: 8px; border: 1px solid #ffe0b2;">
+                        <p style="margin: 4px 0; font-size: 14px; color: #e65100;"><strong>Shiseido Premium</strong></p>
+                        <p style="margin: 4px 0; font-size: 13px;">Short: $168 | Med: $198 | Long: $228</p>
+                    </div>
+                </div>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">✂️</div>
+                    <h3>Hairdressing</h3>
+                    <p>Professional hair cuts and styling for men and women</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎨</div>
+                    <h3>Hair Colouring</h3>
+                    <p>Full colour, highlights, and creative colouring services</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💅</div>
+                    <h3>Manicures</h3>
+                    <p>Classic and gel manicures to pamper your hands</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🦶</div>
+                    <h3>Pedicures</h3>
+                    <p>Relaxing pedicure treatments for beautiful feet</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="promos">
+        <div class="container">
+            <h2 class="section-title">🔥 Current Promotions</h2>
+            <div class="promo-grid">
+                <div class="promo-card">
+                    <h3>Haircut Special</h3>
+                    <div class="price">$6<span style="font-size: 16px; color: #666;"> / $8</span></div>
+                    <p><strong>Men:</strong> $6 member / $10+ non-member<br><strong>Ladies:</strong> $8 member / $10+ non-member</p>
+                </div>
+                <div class="promo-card">
+                    <h3>Mid-Year Mani/Pedi</h3>
+                    <div class="price">$35<span class="was">$42.90</span></div>
+                    <p>15% OFF Classic & Gel Manicure/Pedicure<br><em>Limited time offer</em></p>
+                </div>
+                <div class="promo-card">
+                    <h3>Lash Lift First Trial</h3>
+                    <div class="price">$38<span class="was">$48</span></div>
+                    <p>First-time lash lift special<br><span style="color: #e65100;">🔥 Save $10!</span></p>
+                </div>
+                <div class="promo-card">
+                    <h3>Ear Cleaning</h3>
+                    <div class="price">$28.90</div>
+                    <p>First trial special<br><span style="color: #2e7d32;">✓ Relaxing & thorough</span></p>
+                </div>
+                <div class="promo-card">
+                    <h3>Henna Hand Painting</h3>
+                    <div class="price">$10</div>
+                    <p>Beautiful henna designs<br><span style="color: #e65100;">🔥 Great value!</span></p>
+                </div>
+                <div class="promo-card">
+                    <h3>Makeup Services</h3>
+                    <div class="price">$38</div>
+                    <p>Daily & Dinner makeup<br><span style="color: #2e7d32;">✓ Look your best</span></p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 40px;">
+                <div class="badge badge-promo">Mid-Year Sale</div>
+                <div class="badge badge-payment">CDC Vouchers Accepted</div>
+                <div class="badge badge-payment">ShopeePay Accepted</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about">
+        <div class="container">
+            <h2>Why Customers Love Us</h2>
+            <p>"I have been visiting Ezen for the past few years. Eric the hair stylist is absolutely patient, kind and professional. The whole team is very patient and dedicated." — Maria N</p>
+        </div>
+    </section>
+
+    <section class="contact">
+        <div class="container">
+            <h2 class="section-title">Visit Us</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h4>Address</h4>
+                    <p>Fajar Rd, #01-542<br>Singapore 670445</p>
+                </div>
+                <div class="contact-item">
+                    <h4>Phone</h4>
+                    <p><a href="tel:+6567603008">6760 3008</a></p>
+                </div>
+                <div class="contact-item">
+                    <h4>Features</h4>
+                    <p>Wheelchair accessible<br>Walk-ins welcome</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <div class="container">
+            <h2>Ready for a New Look?</h2>
+            <p>Book your appointment today — walk-ins also welcome</p>
+            <a href="tel:+6567603008" class="btn">Call to Book</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Ezen Hair & Nail Salon @ Fajar. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
